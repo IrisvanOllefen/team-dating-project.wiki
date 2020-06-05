@@ -15,6 +15,7 @@ Add concept text
 
 ### Dependencies
 - __Express__: To make it possible to use the server
+- __ejs__: The templating engine we will be working with
 
 ### Dev Dependencies
 - __ESLint__: To have a continuous codings style throughout our project
