@@ -1,6 +1,6 @@
 # Basic Starting Information
 
-## Style Guide:
+## Style Guide
 Import Nino's Style Guide picture here
 
 ## Concept
