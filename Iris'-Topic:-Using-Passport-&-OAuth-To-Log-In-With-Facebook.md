@@ -16,7 +16,9 @@ After Tinder has received the Access Token, it uses that to go back to Facebook'
 
 OAuth makes sure that there is no privacy leaks or places where information might get wrongly accessed. This is why it is so important to work with those tokens.
 
-**To try and make this clear, I also want to provide a drawing I made:**
+**To try and make this clear, I also want to provide a diagram I made:**
+
+![How OAuth Flow Works](https://github.com/IrisvanOllefen/project-tech/blob/master/images/how-oauth-works.jpg)
 
 ### What Is Passport?
 
