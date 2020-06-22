@@ -57,9 +57,61 @@ For the final feature i went for the bcrypt package. I chose this package just b
 
 ### Registrating
 There is a very useful Mongoose middleware that you can use when something gets saved to the database. It's called `pre`, in this middleware I said that whenever a passwords get saved to the database, bcrypt needs to hash the password so it gets hashed before send to the database. 
+```jsx
+UserSchema.pre("save", function (next) {
+  let user = this;
+  if (user.password) {
+    bcrypt.hash(user.password, 10, function (err, hash) {
+      if (err) {
+        return next(err);
+      } else {
+        user.password = hash;
+        next();
+      }
+    });
+  } else {
+    next();
+  }
+});
+```
 
 ### Logging in
-Since the password is now hashed you cant easily check if the passwords are the same. bcrypt has a very useful method called `bcrypt.compare` where you can compare the filled in input from the user and compare it to the one that is stored in the database to check if these are the same. Based on the result of that you can do whatever you want.
+Since the password is now hashed you cant easily check if the passwords are the same. bcrypt has a very useful method called `bcrypt.compare` where you can compare the filled in input from the user and compare it to the one that is stored in the database to check if these are the same. Based on the result of that you can do whatever you want. 
+
+```jsx
+passport.use(
+  "local",
+  new LocalStrategy(
+    {
+      usernameField: "email",
+      passwordField: "password",
+    },
+    function (username, password, done) {
+      UserModel.findOne({ email: username }, function (err, user) {
+        if (err) throw err;
+        if (!user) {
+          return done(null, false, { message: "Unknown Email" });
+        }
+        bcrypt.compare(password, user.password, function (err, isMatch) {
+          if (err) throw err;
+          if (isMatch) {
+            return done(null, user);
+          } else {
+            return done(null, false, { message: "Invalid password" });
+          }
+        });
+      });
+    }
+  )
+);
+
+function loginFunction(req, res, next) {
+  passport.authenticate("local", { failureRedirect: "/login",
+    successRedirect: "/discover", failureFlash: true }
+  )(req, res, next); 
+}
+
+```
 
 
 ## Reflection
