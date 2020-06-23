@@ -52,5 +52,15 @@ Zorg goed dat alle veranderingen zijn gepusht naar heroku en open de link die is
 https://datingapp-novel-love.herokuapp.com/
 
 ### Reflectie
+Ik vond het erg leerzaam om te leren hoe je een applicatie kan deployen. Op het begin kreeg ik veel errors, maar ik heb geleerd hoe ik deze kon oplossen. Ook is het natuurlijk gewoon erg leuk om je applicatie echt online te hebben staan, zodat je hem gemakkelijk aan andere mensen kan laten zien
 
 ## Bronnen
+* 3.5 Web Application Deployment (Glitch and Heroku) - Working with Data and APIs in JavaScript. (2019, 19 juni). [Videobestand]. Geraadpleegd van https://www.youtube.com/watch?v=Rz886HkV1j4
+
+* A. (2020, 15 januari). Deploying node js application in netlify. Geraadpleegd op 19 juni 2020, van https://community.netlify.com/t/deploying-node-js-application-in-netlify/7378
+
+* Getting Started on Heroku | Heroku Dev Center. (z.d.). Geraadpleegd op 19 juni 2020, van https://devcenter.heroku.com/start
+
+* Glitch: The friendly community where everyone builds the web. (z.d.). Geraadpleegd op 19 juni 2020, van https://glitch.com/
+
+* The Procfile | Heroku Dev Center. (z.d.). Geraadpleegd op 19 juni 2020, van https://devcenter.heroku.com/articles/procfile
